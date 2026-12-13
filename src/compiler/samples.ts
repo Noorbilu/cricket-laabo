@@ -1,5 +1,5 @@
 /**
- * CricketLang Sample Programs for the IDE Explorer
+- CricketLang Sample Programs for the IDE Explorer
  */
 
 export interface SampleProgram {
@@ -12,6 +12,126 @@ export interface SampleProgram {
 }
 
 export const SYLHETI_SAMPLES: SampleProgram[] = [
+  {
+    id: 'full_demo',
+    filename: 'full_demo.cric',
+    title: 'সব ফিচার এক প্রোগ্রামে',
+    badge: 'All Features',
+    description: 'ভ্যারিয়েবল, ফাংশন, রিকার্সন, লুপ, লিস্ট ও সব StdLib একসাথে',
+    code: `matchShuru
+
+// ===== 1. Variables, Bengali digits, compound assign =====
+player teamName = "Bangladesh";
+player target = 150;
+player bengaliRuns = ৫০;
+player runs = 0;
+
+runs += 30;
+runs -= 5;
+runs += bengaliRuns;
+
+scoreboard "=== CricketLang Full Feature Demo ===";
+commentary teamName;
+scoreboard runs;
+
+// ===== 2. Boolean and Null =====
+player isHome = six;
+player isRaining = wicket;
+player extraInfo = noball;
+scoreboard isHome;
+scoreboard isRaining;
+scoreboard extraInfo;
+
+// ===== 3. Arithmetic and Modulo =====
+player calc = (runs * 2) + 10 % 3;
+scoreboard "Calc result:";
+scoreboard calc;
+
+// ===== 4. Functions, Return, Recursion =====
+strategy totalRuns(overs, rpo) {
+  deliver overs * rpo;
+}
+
+strategy factorial(n) {
+  review (n <= 1) {
+    deliver 1;
+  }
+  deliver n * factorial(n - 1);
+}
+
+strategy isEven(n) {
+  review (n % 2 == 0) {
+    deliver six;
+  }
+  deliver wicket;
+}
+
+scoreboard "T20 projected score:";
+scoreboard totalRuns(20, 8);
+scoreboard "Factorial of 5:";
+scoreboard factorial(5);
+scoreboard "Is runs even?";
+scoreboard isEven(runs);
+
+// ===== 5. Conditions: and / or / not =====
+review (runs >= 50 and not isRaining) {
+  scoreboard "Match is on, good score!";
+} otherwise {
+  scoreboard "Match in trouble.";
+}
+
+review (isRaining or runs > target) {
+  scoreboard "Rain or target crossed!";
+} otherwise {
+  review (runs > 50) {
+    scoreboard "Still chasing, nested otherwise works.";
+  } otherwise {
+    scoreboard "Far from target.";
+  }
+}
+
+// ===== 6. List, Index, append, size, joinWith =====
+player squad = ["Tamim", "Shakib", "Mushfiq"];
+append(squad, "Mustafiz");
+
+scoreboard "Squad size:";
+scoreboard size(squad);
+scoreboard "First player:";
+scoreboard squad[0];
+
+player i = 0;
+scoreboard "Squad list:";
+over (i < size(squad)) {
+  scoreboard squad[i];
+  i += 1;
+}
+scoreboard joinWith(squad, " | ");
+
+// ===== 7. Loop with dot (continue) and out (break) =====
+player ball = 0;
+player ballRuns = 0;
+over (ball < 10) {
+  ball += 1;
+  review (ball == 3) {
+    dot;
+  }
+  review (ball == 8) {
+    out;
+  }
+  ballRuns += ball;
+}
+scoreboard "Runs from balls (3 skipped, stopped at 8):";
+scoreboard ballRuns;
+
+// ===== 8. StdLib: upper, lower, toNumber, sqrt =====
+scoreboard upper("dhaka");
+scoreboard lower("BANGLADESH");
+scoreboard toNumber("42") + 8;
+scoreboard sqrt(144);
+
+scoreboard "Match complete!";
+matchShesh`,
+  },
   {
     id: 'batting_innings',
     filename: 'batting_innings.cric',
@@ -30,7 +150,7 @@ player oversPlayed = 15;
 
 // Function to project the score
 strategy projectedScore(rpo, overs) {
-  dew rpo * overs;
+  deliver rpo * overs;
 }
 
 player projected = projectedScore(runsPerOver, oversPlayed);
@@ -166,13 +286,13 @@ matchShesh`,
     filename: 'batting_order.cric',
     title: 'ফাংশন ও রিকার্সন',
     badge: 'Function',
-    description: 'strategy ফাংশন, প্যারামিটার এবং dew রিটার্ন স্টেটমেন্ট',
+    description: 'strategy ফাংশন, প্যারামিটার এবং deliver রিটার্ন স্টেটমেন্ট',
     code: `matchShuru
   strategy battingOrders(n) {
     review (n <= 1) {
-      dew 1;
+      deliver 1;
     }
-    dew n * battingOrders(n - 1);
+    deliver n * battingOrders(n - 1);
   }
 
   scoreboard "৫ জন ব্যাটসম্যানের সম্ভাব্য ব্যাটিং অর্ডার:";

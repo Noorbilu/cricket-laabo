@@ -1,7 +1,7 @@
 /**
- * CricketLang Lexical Scanner (Stage 1)
- * Single-pass character stream scanner with inline comment stripping
- * and Bengali/ASCII numeral normalization.
+- CricketLang Lexical Scanner (Stage 1)
+- Single-pass character stream scanner with inline comment stripping
+- and Bengali/ASCII numeral normalization.
  */
 
 export enum LexemeKind {
@@ -13,7 +13,7 @@ export enum LexemeKind {
   KW_ELSE = 'KW_ELSE',         // otherwise
   KW_WHILE = 'KW_WHILE',       // over
   KW_FN = 'KW_FN',             // strategy
-  KW_RETURN = 'KW_RETURN',     // dew
+  KW_RETURN = 'KW_RETURN',     // dew / deliver
   KW_BREAK = 'KW_BREAK',       // out
   KW_CONTINUE = 'KW_CONTINUE', // dot
 
@@ -73,6 +73,7 @@ const RESERVED_WORDS: Record<string, { kind: LexemeKind; literal?: boolean | nul
   otherwise: { kind: LexemeKind.KW_ELSE },
   over: { kind: LexemeKind.KW_WHILE },
   strategy: { kind: LexemeKind.KW_FN },
+  dew: { kind: LexemeKind.KW_RETURN },
   deliver: { kind: LexemeKind.KW_RETURN },
   out: { kind: LexemeKind.KW_BREAK },
   dot: { kind: LexemeKind.KW_CONTINUE },
