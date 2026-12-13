@@ -1,0 +1,13 @@
+matchShuru
+  // শ্রীমঙ্গলের নীলকণ্ঠ টি কেবিনের ৭ লেয়ারের চা তৈরির লুপ
+  scoreboard "☕ শ্রীমঙ্গলের বিখ্যাত ৭ রঙের চা তৈরি শুরু...";
+  player layer = 1;
+
+  over (layer <= 7) {
+    scoreboard "গ্লাসে রঙের লেয়ার ঢালা হইলো:";
+    scoreboard layer;
+    layer = layer + 1;
+  }
+
+  scoreboard "সাত রঙের চা তৈরি খালাস! বাাজি এক চুমুক মারিয়া দেও!";
+matchShesh

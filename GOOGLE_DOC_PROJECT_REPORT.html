@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CSE 3202 Project Report - SylhetiLang</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif, 'Anek Bangla';
+      line-height: 1.6;
+      color: #111827;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #064E3B;
+    }
+
+    h1 {
+      font-size: 26pt;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14pt;
+      color: #4B5563;
+      margin-bottom: 30px;
+    }
+
+    .cover-box {
+      border: 2px solid #064E3B;
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 40px;
+      border-radius: 8px;
+      background: #F0FDF4;
+    }
+
+    .abstract-box {
+      background: #F9FAFB;
+      border-left: 4px solid #10B981;
+      padding: 15px 20px;
+      margin: 25px 0;
+      font-style: italic;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 11pt;
+    }
+
+    th,
+    td {
+      border: 1px solid #D1D5DB;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #064E3B;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    tr:nth-child(even) {
+      background-color: #F9FAFB;
+    }
+
+    code,
+    pre {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #F3F4F6;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 10pt;
+    }
+
+    pre {
+      padding: 15px;
+      border: 1px solid #E5E7EB;
+      overflow-x: auto;
+      line-height: 1.4;
+      background: #111827;
+      color: #10B981;
+      border-radius: 6px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      margin-top: 40px;
+    }
+
+    .qa-card {
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 15px 0;
+      background: #F9FAFB;
+    }
+
+    .qa-q {
+      font-weight: bold;
+      color: #064E3B;
+      margin-bottom: 5px;
+      font-family: Arial, sans-serif;
+    }
+
+    .qa-a {
+      color: #1F2937;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #D1FAE5;
+      color: #065F46;
+      font-size: 9pt;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover-box">
+    <p style="font-size: 16pt; font-weight: bold; margin: 0; color: #064E3B;">CSE 3202: COMPILER DESIGN SESSIONAL</p>
+    <p style="font-size: 12pt; color: #4B5563; margin-top: 5px;">DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING</p>
+
+    <hr style="border: 0; border-top: 1px solid #10B981; margin: 25px 0;">
+
+    <h1 style="margin: 10px 0; color: #064E3B;">SylhetiLang (ক্রিকেট ভাষা)</h1>
+    <p class="subtitle" style="margin-bottom: 15px;">
+      An Educational Regional Dialect-Based Toy Programming Language with a 5-Phase Compiler Architecture
+    </p>
+
+    <div style="margin-top: 30px; font-size: 11pt; color: #374151;">
+      <p><strong>Course Code:</strong> CSE 3202 | <strong>Course Title:</strong> Compiler Design Sessional</p>
+      <p><strong>Academic Semester:</strong> 6th Semester</p>
+    </div>
+  </div>
+
+  <!-- ABSTRACT -->
+  <h2>Abstract</h2>
+  <div class="abstract-box">
+    <strong>SylhetiLang</strong> is an authentic dialect-driven toy programming language and full multi-phase compiler
+    system created for the CSE 3202 Compiler Design Sessional. Developed from scratch in pure JavaScript/TypeScript
+    without external parser generator libraries, SylhetiLang implements a complete 5-phase compiler pipeline: Phase 0
+    Preprocessing, Phase 1 Tokenization, Phase 2 LL(1) Recursive Descent Parsing with Precedence Climbing, Phase 3
+    JavaScript Code Generation (Transpiler), and Phase 4 Scoped AST Tree-Walk Interpretation with an Environment Symbol
+    Table. The language is integrated with a modern Next.js 14 Web Studio featuring live code editing, token stream
+    inspection, AST JSON viewing, and interactive Bhailang-inspired documentation cards.
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <h2>Table of Contents</h2>
+  <ol>
+    <li>Introduction & Motivation</li>
+    <li>Language Specification & Lexicon</li>
+    <li>Compiler Architecture & 5-Phase Pipeline</li>
+    <li>Key Algorithms & Implementation Details</li>
+    <li>Interactive Web Studio (Next.js 14)</li>
+    <li>Experimental Test Cases & Output Verification</li>
+    <li>CSE 3202 Lab Viva Defense Guide</li>
+    <li>Conclusion & Future Work</li>
+  </ol>
+
+  <hr>
+
+  <!-- SECTION 1 -->
+  <h2>1. Introduction & Motivation</h2>
+  <p>
+    In compiler design education, students often encounter a conceptual gap between abstract formal language theory
+    (automata, CFG, parse trees) and tangible implementation. Inspired by popular meme and cultural programming
+    languages such as <strong>Bhailang</strong> (Hindi) and <strong>BongLang</strong> (Bengali),
+    <strong>SylhetiLang</strong> makes compiler design engaging and memorable by incorporating the vocabulary, tone, and
+    humor of the Sylheti dialect.
+  </p>
+  <p>
+    <strong>Core Academic Objectives:</strong>
+  </p>
+  <ul>
+    <li>Implement a clean 5-phase compiler pipeline from raw text source code to AST evaluation and JS code generation.
+    </li>
+    <li>Hand-craft an LL(1) Recursive Descent parser utilizing Precedence Climbing to resolve operator hierarchy without
+      left-recursion.</li>
+    <li>Construct a lexical scope Environment symbol table that correctly supports variable shadowing and nested scopes.
+    </li>
+    <li>Deploy a production-ready web playground using Next.js 14 and Tailwind CSS.</li>
+  </ul>
+
+  <!-- SECTION 2 -->
+  <h2>2. Language Specification & Lexicon</h2>
+  <p>
+    SylhetiLang syntax is deliberately expressive, using natural Sylheti idioms for control flow, variable bindings, and
+    subroutines:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sylheti Keyword</th>
+        <th>JavaScript Equivalent</th>
+        <th>Category</th>
+        <th>Meaning & Description</th>
+        <th>Syntax Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>matchShuru</code></td>
+        <td><code>Program Start</code></td>
+        <td>Delimiter</td>
+        <td>Mandatory program entry token</td>
+        <td><code>matchShuru</code></td>
+      </tr>
+      <tr>
+        <td><code>matchShesh</code></td>
+        <td><code>Program End</code></td>
+        <td>Delimiter</td>
+        <td>Mandatory program exit token (খালাস)</td>
+        <td><code>matchShesh</code></td>
+      </tr>
+      <tr>
+        <td><code>player</code></td>
+        <td><code>let / const</code></td>
+        <td>Declaration</td>
+        <td>Declares a scoped variable (থও)</td>
+        <td><code>player dam = 250;</code></td>
+      </tr>
+      <tr>
+        <td><code>scoreboard / commentary</code></td>
+        <td><code>console.log(...)</code></td>
+        <td>I/O</td>
+        <td>Prints output to terminal (খও / মাতাউ)</td>
+        <td><code>scoreboard "ও বাাজি!";</code></td>
+      </tr>
+      <tr>
+        <td><code>review</code></td>
+        <td><code>if</code></td>
+        <td>Control Flow</td>
+        <td>Conditional branch predicate</td>
+        <td><code>review (dam > 200) { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>otherwise</code></td>
+        <td><code>else</code></td>
+        <td>Control Flow</td>
+        <td>Alternative fallback branch</td>
+        <td><code>otherwise { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>over</code></td>
+        <td><code>while</code></td>
+        <td>Loop</td>
+        <td>While loop construct (ঘুরো)</td>
+        <td><code>over (count > 0) { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>strategy</code></td>
+        <td><code>function</code></td>
+        <td>Subroutine</td>
+        <td>Declares a function (কাম)</td>
+        <td><code>strategy hishab(a, b) { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>deliver</code></td>
+        <td><code>return</code></td>
+        <td>Subroutine</td>
+        <td>Returns a value (দেউ)</td>
+        <td><code>deliver a + b;</code></td>
+      </tr>
+      <tr>
+        <td><code>out</code></td>
+        <td><code>break</code></td>
+        <td>Loop Control</td>
+        <td>Breaks the loop (থামো)</td>
+        <td><code>out;</code></td>
+      </tr>
+      <tr>
+        <td><code>dot</code></td>
+        <td><code>continue</code></td>
+        <td>Loop Control</td>
+        <td>Advances loop iteration (চালাও)</td>
+        <td><code>dot;</code></td>
+      </tr>
+      <tr>
+        <td><code>six</code></td>
+        <td><code>true</code></td>
+        <td>Boolean</td>
+        <td>Authentic Sylheti truth literal (হাছা)</td>
+        <td><code>player shotti = six;</code></td>
+      </tr>
+      <tr>
+        <td><code>wicket</code></td>
+        <td><code>false</code></td>
+        <td>Boolean</td>
+        <td>Authentic Sylheti false literal (মিছা)</td>
+        <td><code>player bhua = wicket;</code></td>
+      </tr>
+      <tr>
+        <td><code>noball</code></td>
+        <td><code>null</code></td>
+        <td>Null Value</td>
+        <td>Empty/null state representation (হালী)</td>
+        <td><code>player packet = noball;</code></td>
+      </tr>
+      <tr>
+        <td><code>and</code></td>
+        <td><code>&&</code></td>
+        <td>Logical Operator</td>
+        <td>Logical AND</td>
+        <td><code>review (a and b) { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>or</code></td>
+        <td><code>||</code></td>
+        <td>Logical Operator</td>
+        <td>Logical OR</td>
+        <td><code>review (a or b) { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>not</code></td>
+        <td><code>!</code></td>
+        <td>Logical Operator</td>
+        <td>Logical NOT</td>
+        <td><code>review (not ready) { ... }</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2>3. Compiler Architecture & 5-Phase Pipeline</h2>
+  <p>
+    The compiler architecture strictly implements the classical front-end and back-end separation:
+  </p>
+  <pre>
+[ Sylheti Source Code (.syl) ]
+               │
+               ▼
+Phase 0: Preprocessor (Strip Comments //, /* */ & Maintain Line Numbers)
+               │
+               ▼
+Phase 1: Lexical Analyzer (Regex Scanner -> Token Stream with Line/Col)
+               │
+               ▼
+Phase 2: Syntax Analyzer (LL(1) Recursive Descent + Precedence Climbing)
+               │
+               ▼
+Abstract Syntax Tree (AST Node Hierarchy JSON)
+         │                           │
+         ▼                           ▼
+Phase 3: JS Transpiler     Phase 4: Scoped Tree-Walk Interpreter
+(Target: ES6+ JavaScript)  (Symbol Table Environment & Runtime State)
+  </pre>
+
+  <!-- SECTION 4 -->
+  <h2>4. Key Algorithms & Design Choices</h2>
+  <h3>4.1 Precedence Climbing for Expressions</h3>
+  <p>
+    Binary expressions are evaluated via precedence climbing from lowest to highest priority:
+  </p>
+  <ol>
+    <li>Logical OR (<code>or</code>, <code>||</code>)</li>
+    <li>Logical AND (<code>and</code>, <code>&&</code>)</li>
+    <li>Equality (<code>==</code>, <code>!=</code>)</li>
+    <li>Relational Comparisons (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>)</li>
+    <li>Additive Operators (<code>+</code>, <code>-</code>)</li>
+    <li>Multiplicative Operators (<code>*</code>, <code>/</code>, <code>%</code>)</li>
+    <li>Unary Operators (<code>not</code>, <code>!</code>, <code>-</code>, <code>+</code>)</li>
+  </ol>
+
+  <h3>4.2 Lexical Scoping via Chained Environment</h3>
+  <p>
+    The symbol table is structured as a hierarchical chain of <code>Environment</code> instances. Each block
+    <code>{ ... }</code> creates a child environment referencing its parent (<code>this.parent</code>). Identifiers are
+    resolved by climbing the scope chain upward, facilitating lexical scoping and variable shadowing.
+  </p>
+
+  <!-- SECTION 5 -->
+  <h2>5. Interactive Web Studio (Next.js 14)</h2>
+  <p>
+    The user-facing web studio is built with Next.js 14 App Router and Tailwind CSS:
+  </p>
+  <ul>
+    <li><strong>Hero Section:</strong> Styled with picturesque Sylhet tea garden visuals and instant CTA buttons.</li>
+    <li><strong>Compiler Studio:</strong> Dual-pane playground containing a custom line-numbered editor and a 4-tab
+      studio (Console, Tokens Table, AST Tree, and Transpiler).</li>
+    <li><strong>Section 3 (Bhailang-Style Documentation Cards):</strong> 8 interactive cards for syntax categories with
+      one-click copy buttons and <code>এডিটরে চালান ⚡</code> buttons to load and execute code immediately.</li>
+  </ul>
+
+  <!-- SECTION 6 -->
+  <h2>6. Experimental Test Cases & Output Verification</h2>
+
+  <h3>Test Case 1: Variables & Math</h3>
+  <pre>
+matchShuru
+  player mangsho_kg = 4;
+  player mangsho_dam = 780;
+  player satkora = 150;
+  player mot_bill = (mangsho_kg * mangsho_dam) + satkora;
+
+  scoreboard "দাওয়াতের মোট বিল (টাকা):";
+  scoreboard mot_bill;
+matchShesh
+  </pre>
+  <p><strong>Terminal Output:</strong></p>
+  <pre>
+>> দাওয়াতের মোট বিল (টাকা):
+>> 3270
+  </pre>
+
+  <h3>Test Case 2: Functions & Subroutines</h3>
+  <pre>
+matchShuru
+  strategy hishab(mehman, rate) {
+    player vat = 150;
+    dew (mehman * rate) + vat;
+  }
+  player total = hishab(5, 300);
+  scoreboard total;
+matchShesh
+  </pre>
+  <p><strong>Terminal Output:</strong></p>
+  <pre>
+>> 1650
+  </pre>
+
+  <!-- SECTION 7 -->
+  <h2>7. CSE 3202 Lab Viva Defense Guide</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q1: What parsing technique does SylhetiLang use?</div>
+    <div class="qa-a">SylhetiLang uses an LL(1) Recursive Descent Parser with Precedence Climbing. It relies on a single
+      token lookahead (<code>peek</code>) to choose production rules deterministically without backtracking.</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q2: Why is an AST required instead of executing tokens directly?</div>
+    <div class="qa-a">An AST encapsulates structural precedence and block nesting, discarding irrelevant syntax details
+      (such as delimiters, whitespace, and semicolons). This tree representation is essential for optimization, semantic
+      analysis, and target code generation.</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q3: How is the Symbol Table implemented?</div>
+    <div class="qa-a">The symbol table is implemented using an <code>Environment</code> class with a hash map.
+      Environments are nested in a parent-pointer tree, supporting lexical scoping and variable shadowing.</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q4: What is the difference between the Transpiler and Interpreter?</div>
+    <div class="qa-a">The Transpiler generates equivalent ES6+ JavaScript code from the AST for execution in standard V8
+      engines. The Interpreter evaluates the AST nodes in-memory, directly executing statements and managing dynamic
+      runtime state.</div>
+  </div>
+
+  <!-- SECTION 8 -->
+  <h2>8. Conclusion</h2>
+  <p>
+    SylhetiLang accomplishes the complete lifecycle of compiler construction—from lexical scanning and recursive descent
+    parsing to code generation and scoped evaluation—while embodying the cultural humor and linguistic charm of the
+    Sylheti dialect.
+  </p>
+
+</body>
+
+</html>

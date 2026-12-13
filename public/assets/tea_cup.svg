@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="teaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <!-- Saucer -->
+  <ellipse cx="50" cy="82" rx="38" ry="8" fill="#1A332C" stroke="#10B981" stroke-width="2"/>
+  <!-- Cup body -->
+  <path d="M22 36 L28 72 C28 76, 72 76, 72 72 L78 36 Z" fill="url(#teaGrad)" stroke="#34D399" stroke-width="2"/>
+  <!-- Cup Rim -->
+  <ellipse cx="50" cy="36" rx="28" ry="7" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+  <!-- Tea Liquid -->
+  <ellipse cx="50" cy="37" rx="24" ry="5" fill="url(#amberGrad)"/>
+  <!-- Handle -->
+  <path d="M75 42 C88 42, 88 64, 73 66" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M42 26 C40 20, 46 16, 42 10" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M52 24 C50 18, 56 14, 52 8" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M62 26 C60 20, 66 16, 62 10" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

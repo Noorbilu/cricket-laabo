@@ -1,0 +1,13 @@
+matchShuru
+  // সিলেটের বিখ্যাত চা বাগান তালিকা (অ্যারে / ইনডেক্সিং)
+  player bagan = ["মালনীছড়া চা বাগান", "লাক্কাতুরা চা বাগান", "শ্রীমঙ্গল ফিনলে বাগান", "জাফলং চা বাগান"];
+
+  scoreboard "🌿 সিলেটের প্রধান চা বাগানসমূহ:";
+  scoreboard bagan;
+
+  scoreboard "সবচেয়ে প্রাচীন বাগান:";
+  scoreboard bagan[0];
+
+  scoreboard "শ্রীমঙ্গলের সেরা বাগান:";
+  scoreboard bagan[2];
+matchShesh

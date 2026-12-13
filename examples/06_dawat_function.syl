@@ -1,0 +1,12 @@
+matchShuru
+  // সিলেটের মেহমানদারি ফাংশন (strategy & dew)
+  strategy hishab_khoroch(mehman_sonkha, plate_rate) {
+    player satkora_charge = 150;
+    dew (mehman_sonkha * plate_rate) + satkora_charge;
+  }
+
+  scoreboard "দাওয়াতের খরচ হিসাব শুরু:";
+  player total_bill = hishab_khoroch(6, 320);
+  scoreboard total_bill;
+  scoreboard "বিল ক্লিয়ার বাাজি, খালাস!";
+matchShesh

@@ -1,0 +1,18 @@
+matchShuru
+  // লন্ডনের বিমান টিকিট ও পাউন্ড বাজেট যাচাই
+  player bank_taka = 135000;
+  player flight_dam = 98000;
+  player shopping = 25000;
+
+  player mot_lagbo = flight_dam + shopping;
+
+  scoreboard "✈️ লন্ডন সফরের মোট বাজেট:";
+  scoreboard mot_lagbo;
+
+  review (bank_taka >= mot_lagbo) {
+    scoreboard "আরে বাাজি! হিথ্রো বিমানের টিকেট কনফার্ম!";
+    scoreboard "লন্ডন যাইমু গা, চাচার বাসায় গিয়া চা খামু!";
+  } otherwise {
+    scoreboard "বাাজি, টেকাটুকা একটু কমতি আছে! আরেকটু কামাই কর!";
+  }
+matchShesh

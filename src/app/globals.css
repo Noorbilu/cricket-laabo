@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #0a0e1f;
+    --text-ink: #e8ecf8;
+  }
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Hero: "Stadium Night" floodlight backdrop (no image, pure CSS) */
+.sylheti-hero-backdrop,
+.cricket-hero-backdrop {
+  position: relative;
+  background-color: #0a0e1f;
+  background-image:
+    /* gold floodlight from top-center */
+    radial-gradient(ellipse 70% 55% at 50% -8%, rgba(251, 191, 36, 0.30) 0%, transparent 62%),
+    /* blue floodlight left */
+    radial-gradient(ellipse 45% 40% at 8% 0%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
+    /* red floodlight right (cricket ball) */
+    radial-gradient(ellipse 45% 40% at 92% 0%, rgba(244, 63, 94, 0.16) 0%, transparent 60%),
+    /* mowed-pitch stripes, very subtle */
+    repeating-linear-gradient(
+      90deg,
+      rgba(251, 191, 36, 0.025) 0px,
+      rgba(251, 191, 36, 0.025) 60px,
+      transparent 60px,
+      transparent 120px
+    ),
+    /* fade to base at bottom */
+    linear-gradient(180deg, rgba(10, 14, 31, 0.2) 0%, rgba(10, 14, 31, 0.85) 80%, #0a0e1f 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle dot-grid for IDE canvas */
+.ide-dot-grid {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e1f;
+}
+::-webkit-scrollbar-thumb {
+  background: #26335f;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fbbf24;
+}
+
+/* Text selection in cricket-ball red */
+::selection {
+  background: rgba(244, 63, 94, 0.45);
+  color: #ffffff;
+}

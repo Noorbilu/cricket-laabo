@@ -1,0 +1,19 @@
+matchShuru
+  // সিলেটের ঐতিহ্যবাহী সাতকড়া গরুর মাংসের হিসাব
+  player mangsho_kg = 4;
+  player mangsho_dam = 780;
+  player satkora = 150;
+  player shorisha_tel = 120;
+
+  player mot_bill = (mangsho_kg * mangsho_dam) + satkora + shorisha_tel;
+
+  scoreboard "🥩 সাতকড়া স্পেশাল দাওয়াতের খরচ হিসাব:";
+  scoreboard "মোট বিল হইলো (টাকা):";
+  scoreboard mot_bill;
+
+  review (mot_bill > 3000) {
+    scoreboard "বাাজি বাজেট বেশি! মেহমানদারি জব্বর হইবানি!";
+  } otherwise {
+    scoreboard "বাজেটের মধ্যেই আছে বাাজি, পেট ভরিয়া খাওকা!";
+  }
+matchShesh

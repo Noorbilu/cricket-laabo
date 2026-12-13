@@ -1,0 +1,60 @@
+matchShuru
+
+// Shob bondhu mile Srimangal ghurte jabe
+player bondhura = ["Rahim", "Karim", "Sumaiya"];
+player jon = 3;
+
+player budget = 1500;
+player ticket_dam = 300;
+player cha_nasta = 200;
+
+// Function diye total ticket cost ber kora
+strategy ticketHisab(manush, dam) {
+  dew manush * dam;
+}
+
+player ticket_total = ticketHisab(jon, ticket_dam);
+player total_khoroch = ticket_total + cha_nasta;
+
+scoreboard "=== Srimangal Tour Plan ===";
+
+scoreboard "Amra bondhura Srimangal ghurte jabo!";
+scoreboard "Bondhuder list:";
+
+// Array theke bondhuder nam dekha
+player i = 0;
+
+over (i < jon) {
+  scoreboard bondhura[i];
+  i = i + 1;
+}
+
+// Tour er khoroch
+scoreboard "Total ticket cost:";
+scoreboard ticket_total;
+
+scoreboard "Cha-nastar khoroch:";
+scoreboard cha_nasta;
+
+scoreboard "Shob mile total khoroch:";
+scoreboard total_khoroch;
+
+// Budget check + Logic + Modulo
+review (total_khoroch <= budget aar total_khoroch % 2 == 0) {
+  scoreboard "Amader budget thik ache!";
+  scoreboard "Cholo, shobai mile cha bagan ghurte jai!";
+} otherwise {
+  scoreboard "Budget ektu kom poreche!";
+  scoreboard "Khoroch komate hobe.";
+}
+
+// Special day hole tour er plan
+player special_day = six;
+
+review (special_day ba budget > 2000) {
+  scoreboard "Ajke special tour day!";
+}
+
+scoreboard "Tour plan complete!";
+
+matchShesh
